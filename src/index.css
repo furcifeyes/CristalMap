@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app:        #0D0015;
+  --bg-sidebar:    #0A0010;
+  --bg-panel:      #0F001A;
+  --bg-taccuino:   #0F001A;
+  --bg-node:       #1A0030;
+  --accent-violet: #534AB7;
+  --accent-green:  #39FF14;
+  --accent-red:    #FF2200;
+  --accent-yellow: #FF6600;
+  --text-primary:  #E8FFE8;
+  --text-secondary:#39FF1466;
+  --border:        #39FF1430;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { height: 100vh; overflow: hidden; }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0A0010; }
+::-webkit-scrollbar-thumb { background: #39FF1440; border-radius: 0; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1A0030 25%, #2A0050 50%, #1A0030 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleClick {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.panel-slide-in {
+  animation: fadeSlideIn 200ms ease-out;
+}
+
+.fade-in {
+  animation: fadeIn 200ms ease-out;
+}
+
+button, a, [role="button"] {
+  transition: all 150ms ease;
+}
+
+.dot-pattern {
+  background-color: #0D0015;
+  background-image:
+    linear-gradient(#39FF1412 1px, transparent 1px),
+    linear-gradient(90deg, #39FF1412 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulseBorder {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes nodeGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px #39FF1480); }
+  50%       { filter: drop-shadow(0 0 10px #39FF14); }
+}
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); opacity: 0.6; }
+  100% { transform: translateY(100vh);  opacity: 0; }
+}
+.node-due polygon { animation: pulseBorder 1.8s ease-in-out infinite; }
+.tactical-glow { animation: nodeGlow 2s ease-in-out infinite; }
+
+/* ── Mobile / Responsive ─────────────────────────────────────── */
+
+/* Safe area padding for bottom of screen (iOS notch/home bar) */
+#root {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Bottom sheet slide-up animation */
+@keyframes slideUpSheet {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.panel-slide-in {
+  animation: slideUpSheet 250ms ease-out;
+}
+@media (min-width: 769px) {
+  .panel-slide-in {
+    animation: fadeSlideIn 200ms ease-out;
+  }
+}
+
+/* On mobile: prevent graph SVG from triggering body scroll */
+@media (max-width: 768px) {
+  #root { height: 100dvh; overflow: hidden; padding-bottom: 0; }
+
+  /* Prevent text size adjust on orientation change */
+  body { -webkit-text-size-adjust: 100%; }
+
+  /* Touch feedback */
+  button { -webkit-tap-highlight-color: transparent; }
+
+  /* Compact scrollbar on mobile */
+  ::-webkit-scrollbar { width: 2px; height: 2px; }
+
+  /* Inputs: prevent iOS zoom (font-size < 16px triggers zoom) */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* Tablet: slightly smaller sidebar area */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .palace-header-tabs {
+    gap: 1px;
+  }
+  .palace-header-tabs button {
+    padding: 4px 8px !important;
+    font-size: 9px !important;
+  }
+}
