@@ -1,0 +1,6 @@
+src-tauri/target/
+.env
+.env.local
+.env.local.pulled
+node_modules/
+dist/
